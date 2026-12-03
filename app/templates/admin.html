@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель — CRM</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <canvas id="snow-canvas"></canvas>
+    <div class="abstract-orb orb-1"></div>
+    <div class="abstract-orb orb-2"></div>
+    <div class="grain-overlay"></div>
+
+    <main class="vintage-card wide-card">
+        <div class="card-border">
+            <div class="top-nav">
+                <span class="subtitle">Управление доступом</span>
+                <a href="{{ url_for('main.dashboard') }}" class="vintage-btn small">Назад в панель</a>
+            </div>
+
+            <h1>Панель администратора</h1>
+            <div class="divider"></div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <table class="vintage-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Логин</th>
+                        <th>Email</th>
+                        <th>Текущая роль</th>
+                        <th>Изменить роль</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in users %}
+                    <tr>
+                        <td>{{ u.id }}</td>
+                        <td>{{ u.username }}</td>
+                        <td>{{ u.email }}</td>
+                        <td><span class="role-tag">{{ u.role }}</span></td>
+                        <td>
+                            <form method="POST" action="{{ url_for('auth.set_role', user_id=u.id) }}" class="inline-form">
+                                <select name="role" class="vintage-select">
+                                    <option value="worker" {% if u.role == 'worker' %}selected{% endif %}>worker</option>
+                                    <option value="manager" {% if u.role == 'manager' %}selected{% endif %}>manager</option>
+                                    <option value="admin" {% if u.role == 'admin' %}selected{% endif %}>admin</option>
+                                </select>
+                                <button type="submit" class="vintage-btn small">Сохранить</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

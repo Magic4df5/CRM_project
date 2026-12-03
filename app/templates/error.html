@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ошибка {{ code }} — CRM</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <canvas id="snow-canvas"></canvas>
+    <div class="abstract-orb orb-1"></div>
+    <div class="grain-overlay"></div>
+
+    <main class="vintage-card">
+        <div class="card-border">
+            <span class="subtitle">Ошибка доступа</span>
+            <h1>Код {{ code }}</h1>
+            <div class="divider"></div>
+            <p class="description">{{ message }}</p>
+            <a href="{{ url_for('main.dashboard') }}" class="vintage-btn primary">Вернуться назад</a>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

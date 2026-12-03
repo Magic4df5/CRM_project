@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рабочее пространство — CRM</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <canvas id="snow-canvas"></canvas>
+    <div class="abstract-orb orb-1"></div>
+    <div class="abstract-orb orb-2"></div>
+    <div class="grain-overlay"></div>
+
+    <main class="vintage-card wide-card">
+        <div class="card-border">
+            <div class="top-nav">
+                <div>
+                    <span class="subtitle">Активная сессия: {{ session.get('username') }}</span>
+                    <span class="role-tag">Роль: {{ session.get('role') }}</span>
+                </div>
+                <div class="nav-links">
+                    {% if session.get('role') == 'admin' %}
+                        <a href="{{ url_for('auth.admin_panel') }}" class="vintage-btn small primary">Админ-панель</a>
+                    {% endif %}
+                    <a href="{{ url_for('auth.logout') }}" class="vintage-btn small">Выйти</a>
+                </div>
+            </div>
+
+            <h1>Рабочее пространство</h1>
+            <div class="divider"></div>
+
+            <p class="description">Доступные задачи ({{ tasks|length }}):</p>
+            <div class="task-preview-list">
+                {% for task in tasks %}
+                    <div class="task-preview-item">
+                        <strong>{{ task.title }}</strong>
+                        <span class="badge">{{ task.status }}</span>
+                    </div>
+                {% else %}
+                    <p class="description">Задач пока нет.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
