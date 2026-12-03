@@ -1,0 +1,202 @@
+:root {
+    --bg-deep: #150b24;
+    --bg-plum: #291542;
+    --accent-lilac: #b594d4;
+    --accent-gold: #d4af7a;
+    --text-cream: #f4eef8;
+    --text-muted: #c8b8d8;
+    --card-bg: rgba(34, 18, 56, 0.55);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 30%, var(--bg-plum) 0%, var(--bg-deep) 85%);
+    color: var(--text-cream);
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Холст со снежинками */
+#snow-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Абстрактные винтажные световые пятна на фоне */
+.abstract-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.45;
+    z-index: 1;
+    animation: floatOrb 14s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+    width: 420px;
+    height: 420px;
+    background: #5b2c82;
+    top: -10%;
+    left: 12%;
+}
+
+.orb-2 {
+    width: 350px;
+    height: 350px;
+    background: #3d1c5e;
+    bottom: -8%;
+    right: 15%;
+    animation-delay: -5s;
+}
+
+.orb-3 {
+    width: 240px;
+    height: 240px;
+    background: #8a56ac;
+    top: 45%;
+    left: 55%;
+    opacity: 0.25;
+    animation-delay: -9s;
+}
+
+@keyframes floatOrb {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        transform: translate(30px, -40px) scale(1.1);
+    }
+}
+
+/* Эффект легкой винтажной зернистости */
+.grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0.04;
+    background-image: radial-gradient(#ffffff 1px, transparent 0);
+    background-size: 24px 24px;
+}
+
+/* Центральная карточка */
+.vintage-card {
+    position: relative;
+    z-index: 4;
+    max-width: 640px;
+    width: 90%;
+    padding: 14px;
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(212, 175, 122, 0.35);
+    border-radius: 4px;
+    box-shadow: 0 25px 50px rgba(8, 3, 18, 0.65);
+}
+
+/* Внутренняя двойная рамка в ретро-стиле */
+.card-border {
+    border: 1px solid rgba(181, 148, 212, 0.25);
+    padding: 48px 36px;
+    text-align: center;
+    position: relative;
+}
+
+.subtitle {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 3.5px;
+    color: var(--accent-gold);
+    margin-bottom: 14px;
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 46px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--text-cream);
+    text-shadow: 0 2px 15px rgba(181, 148, 212, 0.3);
+    margin-bottom: 20px;
+}
+
+.divider {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+    margin: 0 auto 24px auto;
+}
+
+.description {
+    font-size: 15px;
+    line-height: 1.7;
+    font-weight: 300;
+    color: var(--text-muted);
+    max-width: 460px;
+    margin: 0 auto 32px auto;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px;
+    border: 1px solid rgba(212, 175, 122, 0.3);
+    background: rgba(21, 11, 36, 0.5);
+    border-radius: 20px;
+    font-size: 12px;
+    letter-spacing: 0.8px;
+    color: var(--text-cream);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--accent-gold);
+    box-shadow: 0 0 10px var(--accent-gold);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.4;
+        transform: scale(0.85);
+    }
+}
+
+/* Новогодняя шапочка на левом верхнем углу карточки */
+.corner-hat {
+    position: absolute;
+    top: -17px;
+    left: -50px;
+    width: 95px;
+    height: auto;
+    transform: scaleX(-1) rotate(30deg);
+    z-index: 10;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 12px rgba(8, 3, 18, 0.7));
+}
