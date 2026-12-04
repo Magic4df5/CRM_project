@@ -90,6 +90,26 @@ def seed_database():
         db.session.add_all([task1, task2, task3, task4])
         db.session.commit()
 
+        # Дополнительные задачи
+        extra_tasks = []
+        statuses = ['Todo', 'In Progress', 'Done']
+        priorities = ['Low', 'Medium', 'High']
+        workers = [worker1.id, worker2.id, worker3.id]
+
+        for i in range(5, 16):
+            extra_tasks.append(Task(
+                title=f'Тестовая задача #{i} для проверки пагинации',
+                description=f'Автоматически сгенерированное описание задачи #{i}.',
+                status=statuses[i % 3],
+                priority=priorities[i % 3],
+                deadline=now + timedelta(days=i),
+                project_id=project1.id if i % 2 == 0 else project2.id,
+                assignee_id=workers[i % 3]
+            ))
+
+        db.session.add_all(extra_tasks)
+        db.session.commit()
+
         # 4. Добавление комментариев к задачам
         comment1 = Comment(
             text='Схема БД готова и протестирована на тестовых данных.',
@@ -106,6 +126,7 @@ def seed_database():
             task_id=task2.id,
             author_id=worker2.id
         )
+
 
         db.session.add_all([comment1, comment2, comment3])
         db.session.commit()

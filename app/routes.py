@@ -22,3 +22,9 @@ def dashboard():
         tasks = Task.query.all()
 
     return render_template('dashboard.html', tasks=tasks)
+
+
+@main_bp.route('/api-explorer')
+@login_required
+def api_explorer():
+    return render_template('api_explorer.html')

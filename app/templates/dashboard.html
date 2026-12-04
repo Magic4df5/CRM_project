@@ -16,6 +16,7 @@
     <div class="grain-overlay"></div>
 
     <main class="vintage-card wide-card">
+        <img src="{{ url_for('static', filename='images/шапка.png') }}" alt="Новогодняя шапка" class="corner-hat">
         <div class="card-border">
             <div class="top-nav">
                 <div>
@@ -23,6 +24,11 @@
                     <span class="role-tag">Роль: {{ session.get('role') }}</span>
                 </div>
                 <div class="nav-links">
+                    <a href="{{ url_for('main.api_explorer') }}" class="vintage-btn small">Тестер API</a>
+                    {% if session.get('role') == 'admin' %}
+                        <a href="{{ url_for('auth.admin_panel') }}" class="vintage-btn small primary">Админ-панель</a>
+                    {% endif %}
+                    <a href="{{ url_for('auth.logout') }}" class="vintage-btn small">Выйти</a>
                     {% if session.get('role') == 'admin' %}
                         <a href="{{ url_for('auth.admin_panel') }}" class="vintage-btn small primary">Админ-панель</a>
                     {% endif %}
