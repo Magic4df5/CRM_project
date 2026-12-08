@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Регистрация — CRM{% endblock %}
+
+{% block content %}
+<span class="subtitle">Новый сотрудник</span>
+<h1>Регистрация</h1>
+<div class="divider"></div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<form method="POST" action="{{ url_for('auth.register') }}" class="vintage-form">
+    <div class="form-group">
+        <label for="username">Логин</label>
+        <input type="text" id="username" name="username" required>
+    </div>
+    <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+    </div>
+    <div class="form-group">
+        <label for="password">Пароль</label>
+        <input type="password" id="password" name="password" required>
+    </div>
+    <button type="submit" class="vintage-btn primary full-width">Создать аккаунт</button>
+</form>
+
+<div class="form-footer">
+    <a href="{{ url_for('auth.login') }}">Уже есть аккаунт? Войти</a>
+</div>
+{% endblock %}

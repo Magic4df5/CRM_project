@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Канбан-доска — CRM{% endblock %}
+{% block card_class %}kanban-card-wrapper{% endblock %}
+
+{% block content %}
+<div class="top-nav">
+    <div class="user-info">
+        <span class="subtitle">Сессия: {{ session.get('username') }}</span>
+        <span class="role-tag">Роль: {{ session.get('role') }}</span>
+    </div>
+    <div class="nav-links">
+        <button id="ai-advice-btn" class="vintage-btn small primary">✨ Совет от ИИ</button>
+        {% if session.get('role') in ['admin', 'manager'] %}
+            <button id="open-create-task-btn" class="vintage-btn small">+ Задача</button>
+        {% endif %}
+        {% if session.get('role') == 'admin' %}
+            <a href="{{ url_for('auth.admin_panel') }}" class="vintage-btn small">Админ-панель</a>
+        {% endif %}
+        <a href="{{ url_for('auth.logout') }}" class="vintage-btn small" id="logout-btn">Выйти</a>
+    </div>
+</div>
+
+<h1>Канбан-доска задач</h1>
+<div class="divider"></div>
+
+<div id="kanban-board" class="kanban-board" data-token="{{ jwt_token }}">
+    <div class="kanban-column" data-status="Todo">
+        <div class="column-header">
+            <h3>Todo</h3>
+            <span class="column-count" id="count-Todo">0</span>
+        </div>
+        <div class="kanban-tasks" id="col-Todo"></div>
+    </div>
+
+    <div class="kanban-column" data-status="In Progress">
+        <div class="column-header">
+            <h3>In Progress</h3>
+            <span class="column-count" id="count-In Progress">0</span>
+        </div>
+        <div class="kanban-tasks" id="col-In Progress"></div>
+    </div>
+
+    <div class="kanban-column" data-status="Done">
+        <div class="column-header">
+            <h3>Done</h3>
+            <span class="column-count" id="count-Done">0</span>
+        </div>
+        <div class="kanban-tasks" id="col-Done"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block modals %}
+<!-- окно ИИ-ассистента -->
+<div id="ai-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+        <span class="subtitle">Умный помощник</span>
+        <h2>Рекомендация ИИ на сегодня</h2>
+        <div class="divider"></div>
+        <div id="ai-modal-body" class="modal-body">Анализирую ваши задачи в работе...</div>
+        <button id="close-ai-modal" class="vintage-btn primary full-width">Понятно</button>
+    </div>
+</div>
+
+<!--окно создания задачи -->
+<div id="create-task-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+        <span class="subtitle">Новая задача</span>
+        <h2>Создать карточку</h2>
+        <div class="divider"></div>
+        <form id="create-task-form" class="vintage-form">
+            <div class="form-group">
+                <label for="task-title">Название задачи</label>
+                <input type="text" id="task-title" required placeholder="Например: Сверстать отчет">
+            </div>
+            <div class="form-group">
+                <label for="task-priority">Приоритет</label>
+                <select id="task-priority" class="vintage-select full-width">
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                </select>
+            </div>
+            <div class="btn-group">
+                <button type="submit" class="vintage-btn primary">Создать</button>
+                <button type="button" id="close-create-modal" class="vintage-btn">Отмена</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

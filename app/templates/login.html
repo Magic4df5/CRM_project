@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Вход в систему — CRM{% endblock %}
+
+{% block content %}
+<span class="subtitle">Аутентификация</span>
+<h1>Вход в систему</h1>
+<div class="divider"></div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<form method="POST" action="{{ url_for('auth.login') }}" class="vintage-form">
+    <div class="form-group">
+        <label for="username">Имя пользователя</label>
+        <input type="text" id="username" name="username" required placeholder="Например: admin">
+    </div>
+    <div class="form-group">
+        <label for="password">Пароль</label>
+        <input type="password" id="password" name="password" required placeholder="Введите пароль">
+    </div>
+    <button type="submit" class="vintage-btn primary full-width">Войти</button>
+</form>
+
+<div class="form-footer">
+    <a href="{{ url_for('auth.register') }}">Нет аккаунта? Зарегистрироваться</a>
+    <span>|</span>
+    <a href="{{ url_for('main.index') }}">На главную</a>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CRM Система{% endblock %}</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <canvas id="snow-canvas"></canvas>
+    <div class="abstract-orb orb-1"></div>
+    <div class="abstract-orb orb-2"></div>
+    <div class="grain-overlay"></div>
+
+    <main class="vintage-card {% block card_class %}{% endblock %}">
+        <img src="{{ url_for('static', filename='images/шапка.png') }}" alt="Новогодняя шапка" class="corner-hat">
+        <div class="card-border">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    {% block modals %}{% endblock %}
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

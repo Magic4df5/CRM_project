@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Админ-панель — CRM{% endblock %}
+{% block card_class %}wide-card{% endblock %}
+
+{% block content %}
+<div class="top-nav">
+    <span class="subtitle">Управление доступом (RBAC)</span>
+    <a href="{{ url_for('main.dashboard') }}" class="vintage-btn small">← На Канбан-доску</a>
+</div>
+<h1>Панель администратора</h1>
+<div class="divider"></div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<div class="table-responsive">
+    <table class="vintage-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Пользователь</th>
+                <th>Email</th>
+                <th>Текущая роль</th>
+                <th>Назначить роль</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.email }}</td>
+                <td><span class="role-tag">{{ user.role }}</span></td>
+                <td>
+                    <form method="POST" action="{{ url_for('auth.set_role', user_id=user.id) }}" class="inline-form">
+                        <select name="role" class="vintage-select">
+                            <option value="worker" {% if user.role == 'worker' %}selected{% endif %}>Worker</option>
+                            <option value="manager" {% if user.role == 'manager' %}selected{% endif %}>Manager</option>
+                            <option value="admin" {% if user.role == 'admin' %}selected{% endif %}>Admin</option>
+                        </select>
+                        <button type="submit" class="vintage-btn small primary">OK</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
