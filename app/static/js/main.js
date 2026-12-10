@@ -75,13 +75,47 @@ document.addEventListener('DOMContentLoaded', () => {
         card.dataset.id = task.id;
         card.dataset.status = task.status;
 
+        const attachmentHtml = task.attachment
+            ? `<div class="task-attachment">📎 ${task.attachment}</div>`
+            : '';
+
         card.innerHTML = `
             <div class="task-card-title">${task.title}</div>
+            ${attachmentHtml}
             <div class="task-card-meta">
                 <span class="priority-badge priority-${task.priority}">${task.priority}</span>
+                <label class="upload-label" title="Прикрепить файл">
+                    📎 Файл
+                    <input type="file" class="task-file-input" hidden>
+                </label>
                 <span>${task.assignee_name || 'Без исполнителя'}</span>
             </div>
         `;
+
+        // Загрузка файла при выборе
+        const fileInput = card.querySelector('.task-file-input');
+        fileInput.addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            const res = await fetch(`/api/tasks/${task.id}/upload`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${localStorage.getItem('jwt_token') || ''}`
+                },
+                body: formData
+            });
+
+            if (res.ok) {
+                loadTasks();
+            } else {
+                const err = await res.json();
+                alert(err.error || 'Ошибка загрузки файла');
+            }
+        });
 
         card.addEventListener('dragstart', () => {
             draggedCard = card;
@@ -96,6 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         return card;
     }
+
 
     async function loadTasks() {
         try {
@@ -206,15 +241,33 @@ document.addEventListener('DOMContentLoaded', () => {
     const aiBody = document.getElementById('ai-modal-body');
     const closeAiBtn = document.getElementById('close-ai-modal');
 
+    function formatMarkdownToHtml(text) {
+        const safeText = text
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+
+        return safeText
+            .replace(/\*\*(.+?)\*\*/g, '<strong class="ai-highlight">$1</strong>')
+            .replace(/\*(.+?)\*/g, '<em class="ai-italic">$1</em>')
+            .split('\n\n')
+            .map(p => `<p class="ai-paragraph">${p.replace(/\n/g, '<br>')}</p>`)
+            .join('');
+    }
+
     if (aiBtn && aiModal) {
         aiBtn.addEventListener('click', async () => {
-            aiBody.textContent = '⏳ ИИ анализирует ваши задачи со статусом "In Progress"...';
+            aiBody.innerHTML = '<p class="ai-paragraph">⏳ ИИ анализирует ваши задачи со статусом "In Progress"...</p>';
             aiModal.classList.remove('hidden');
 
             try {
                 const res = await fetch('/api/ai/advice', { headers: getAuthHeaders() });
                 const data = await res.json();
-                aiBody.textContent = res.ok ? data.advice : (data.error || 'Ошибка ИИ-сервиса');
+                if (res.ok) {
+                    aiBody.innerHTML = `<div class="ai-advice-card">${formatMarkdownToHtml(data.advice)}</div>`;
+                } else {
+                    aiBody.textContent = data.error || 'Ошибка ИИ-сервиса';
+                }
             } catch (e) {
                 aiBody.textContent = 'Ошибка соединения с сервером.';
             }

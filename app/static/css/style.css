@@ -573,4 +573,50 @@ body {
     }
 }
 
+.task-attachment {
+    font-size: 11px;
+    color: var(--accent-gold);
+    background: rgba(212, 175, 122, 0.12);
+    padding: 3px 8px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+    word-break: break-all;
+}
+
+.upload-label {
+    cursor: pointer;
+    color: var(--accent-lilac);
+    font-size: 11px;
+    transition: color 0.2s;
+}
+
+.upload-label:hover {
+    color: var(--accent-gold);
+}
+
+.ai-advice-card {
+    background: rgba(15, 7, 28, 0.7);
+    border: 1px solid rgba(212, 175, 122, 0.35);
+    border-radius: 6px;
+    padding: 16px 18px;
+}
+
+.ai-paragraph {
+    margin-bottom: 12px;
+}
+
+.ai-paragraph:last-child {
+    margin-bottom: 0;
+}
+
+.ai-highlight {
+    color: var(--accent-gold);
+    font-weight: 600;
+}
+
+.ai-italic {
+    color: var(--accent-lilac);
+    font-style: italic;
+}
+
 

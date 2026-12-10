@@ -1,3 +1,5 @@
+import os
+from werkzeug.utils import secure_filename
 from flask import Blueprint, request, jsonify, g, current_app
 from app.auth import jwt_required, role_required
 from app.repositories import TaskRepository, ProjectRepository
@@ -185,3 +187,29 @@ def get_ai_advice():
         'advice': advice,
         'analyzed_tasks_count': len(tasks)
     }), 200
+
+@api_bp.route('/tasks/<int:task_id>/upload', methods=['POST'])
+@jwt_required
+def upload_task_attachment(task_id):
+    task = TaskRepository.get_by_id(task_id)
+    if not task:
+        return jsonify({'error': 'Задача не найдена'}), 404
+
+    if g.current_user['role'] == 'worker' and task.assignee_id != g.current_user['user_id']:
+        return jsonify({'error': 'Вы можете прикреплять файлы только к своим задачам'}), 403
+
+    if 'file' not in request.files:
+        return jsonify({'error': 'Файл не передан'}), 400
+
+    file = request.files['file']
+    if file.filename == '':
+        return jsonify({'error': 'Файл не выбран'}), 400
+
+    filename = f"task_{task_id}_{secure_filename(file.filename)}"
+    save_path = os.path.join(current_app.config['UPLOAD_FOLDER'], filename)
+    file.save(save_path)
+
+    TaskRepository.update(task, attachment=filename)
+    current_app.logger.info(f"File '{filename}' uploaded for task ID={task_id}")
+    return jsonify(serialize_task(task)), 200
+
